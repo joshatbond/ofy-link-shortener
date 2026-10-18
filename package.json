@@ -12,6 +12,8 @@
     "build": "vite build",
     "test": "vitest run",
     "lint": "eslint .",
+    "format": "prettier --write . && eslint --fix",
+    "test:eslint-plugin": "node --test eslint/plugins/module-ordering-plugin.test.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p convex/tsconfig.json"
   },
   "dependencies": {
@@ -43,10 +45,34 @@
     "@vitejs/plugin-react": "^6.1.2",
     "convex-test": "^0.0.61",
     "eslint": "^9.39.5",
+    "prettier": "^3.9.10",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.71.2",
     "vite": "^8.3.4",
     "vitest": "^5.0.4"
+  },
+  "prettier": {
+    "arrowParens": "avoid",
+    "bracketSpacing": true,
+    "bracketSameLine": false,
+    "htmlWhitespaceSensitivity": "ignore",
+    "plugins": [
+      "prettier-plugin-tailwindcss"
+    ],
+    "printWidth": 80,
+    "semi": false,
+    "singleAttributePerLine": false,
+    "singleQuote": true,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "useTabs": false,
+    "tailwindFunctions": [
+      "cn",
+      "cva",
+      "clsx",
+      "cx"
+    ]
   }
 }
