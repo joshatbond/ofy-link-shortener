@@ -3,17 +3,12 @@ import { Navigate, createFileRoute } from '@tanstack/react-router'
 import { SignInPanel } from '../components/auth/sign-in-panel'
 import { SignOutButton } from '../components/auth/sign-out-button'
 import { useSignedInUser } from '../components/auth/use-signed-in-user'
-import { convex } from '../lib/convex'
 
 export const Route = createFileRoute('/')({
   component: LandingPage,
 })
 
 function LandingPage() {
-  if (!convex) {
-    return <Landing notice="Sign-in is not configured on this deployment." />
-  }
-
   return <LandingSession />
 }
 

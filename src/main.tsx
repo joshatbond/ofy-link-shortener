@@ -1,16 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { RouterProvider, createRouter } from '@tanstack/react-router'
-import { routeTree } from './routeTree.gen'
+import { RouterProvider } from '@tanstack/react-router'
 import './index.css'
 
-const router = createRouter({ routeTree })
-
-declare module '@tanstack/react-router' {
-  interface Register {
-    router: typeof router
-  }
-}
+import { convex, router } from './router'
+import { ConvexAuthProvider } from '@convex-dev/auth/react'
 
 const rootElement = document.getElementById('root')
 if (!rootElement) {
@@ -19,6 +13,13 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <ConvexAuthProvider
+      client={convex}
+      replaceURL={relativeUrl => {
+        router.history.replace(relativeUrl)
+      }}
+    >
+      <RouterProvider router={router} />
+    </ConvexAuthProvider>
   </StrictMode>
 )
