@@ -5,7 +5,7 @@ import {
   type KeyValueStore,
   type OpenedLink,
   type PendingLinkDraft,
-} from "./pendingLink";
+} from './pendingLink'
 
 /**
  * One in-flight redemption of the landing draft.
@@ -13,16 +13,16 @@ import {
  * a second link. The draft stays until create settles. Sign-out abandons
  * it so the next session in this tab does not inherit the link.
  */
-let inflight: Promise<OpenedLink> | null = null;
-let generation = 0;
+let inflight: Promise<OpenedLink> | null = null
+let generation = 0
 
 export function resetLandingHandoffForTests(): void {
-  inflight = null;
-  generation = 0;
+  inflight = null
+  generation = 0
 }
 
 export function landingHandoffGeneration(): number {
-  return generation;
+  return generation
 }
 
 /**
@@ -30,45 +30,45 @@ export function landingHandoffGeneration(): number {
  * A create that is already running must not write them back.
  */
 export function abandonLandingHandoff(store: KeyValueStore): void {
-  generation += 1;
-  inflight = null;
-  clearPendingLink(store);
-  clearOpenedLink(store);
+  generation += 1
+  inflight = null
+  clearPendingLink(store)
+  clearOpenedLink(store)
 }
 
 export function beginPendingLinkCreate(
   store: KeyValueStore,
-  create: (draft: PendingLinkDraft) => Promise<OpenedLink>,
+  create: (draft: PendingLinkDraft) => Promise<OpenedLink>
 ): Promise<OpenedLink> | null {
   if (inflight !== null) {
-    return inflight;
+    return inflight
   }
 
-  const draft = readPendingLink(store);
+  const draft = readPendingLink(store)
   if (draft === null) {
-    return null;
+    return null
   }
 
-  const startedGeneration = generation;
+  const startedGeneration = generation
   const pending = create(draft).then(
-    (opened) => {
+    opened => {
       if (generation === startedGeneration) {
-        clearPendingLink(store);
+        clearPendingLink(store)
       }
-      return opened;
+      return opened
     },
     (error: unknown) => {
       if (generation === startedGeneration) {
-        clearPendingLink(store);
+        clearPendingLink(store)
       }
-      throw error;
-    },
-  );
+      throw error
+    }
+  )
   const tracked = pending.finally(() => {
     if (inflight === tracked) {
-      inflight = null;
+      inflight = null
     }
-  });
-  inflight = tracked;
-  return tracked;
+  })
+  inflight = tracked
+  return tracked
 }

@@ -1,30 +1,30 @@
-import { useEffect, useRef, useState } from "react";
-import QRCode from "qrcode";
-import { Button } from "@/components/ui/button";
+import { useEffect, useRef, useState } from 'react'
+import QRCode from 'qrcode'
+import { Button } from '@/components/ui/button'
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
-import type { OpenedLink } from "../../lib/pendingLink";
-import { shortLinkLabel, shortLinkUrl } from "../../lib/shortLink";
+} from '@/components/ui/dialog'
+import type { OpenedLink } from '../../lib/pendingLink'
+import { shortLinkLabel, shortLinkUrl } from '../../lib/shortLink'
 
 export function CreatedLinkDialog(props: {
-  opened: OpenedLink | null;
-  onDismiss: () => void;
-  onViewDetails: () => void;
-  onCloseAutoFocus: (event: Event) => void;
+  opened: OpenedLink | null
+  onDismiss: () => void
+  onViewDetails: () => void
+  onCloseAutoFocus: (event: Event) => void
 }) {
-  const opened = props.opened;
+  const opened = props.opened
 
   return (
     <Dialog
       open={opened !== null}
-      onOpenChange={(open) => {
+      onOpenChange={open => {
         if (!open) {
-          props.onDismiss();
+          props.onDismiss()
         }
       }}
     >
@@ -36,34 +36,34 @@ export function CreatedLinkDialog(props: {
         />
       ) : null}
     </Dialog>
-  );
+  )
 }
 
 function CreatedLinkContent(props: {
-  opened: OpenedLink;
-  onViewDetails: () => void;
-  onCloseAutoFocus: (event: Event) => void;
+  opened: OpenedLink
+  onViewDetails: () => void
+  onCloseAutoFocus: (event: Event) => void
 }) {
-  const label = shortLinkLabel(props.opened.slug);
-  const url = shortLinkUrl(props.opened.slug);
-  const linkRef = useRef<HTMLParagraphElement>(null);
-  const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState<string | null>(null);
+  const label = shortLinkLabel(props.opened.slug)
+  const url = shortLinkUrl(props.opened.slug)
+  const linkRef = useRef<HTMLParagraphElement>(null)
+  const [copied, setCopied] = useState(false)
+  const [copyError, setCopyError] = useState<string | null>(null)
 
   useEffect(() => {
     if (!copied) {
-      return;
+      return
     }
-    const timeout = window.setTimeout(() => setCopied(false), 2000);
-    return () => window.clearTimeout(timeout);
-  }, [copied]);
+    const timeout = window.setTimeout(() => setCopied(false), 2000)
+    return () => window.clearTimeout(timeout)
+  }, [copied])
 
   return (
     <DialogContent
       className="sm:max-w-md"
-      onOpenAutoFocus={(event) => {
-        event.preventDefault();
-        linkRef.current?.focus();
+      onOpenAutoFocus={event => {
+        event.preventDefault()
+        linkRef.current?.focus()
       }}
       onCloseAutoFocus={props.onCloseAutoFocus}
     >
@@ -73,11 +73,11 @@ function CreatedLinkContent(props: {
           Share it across social media, newsletters, and more
         </DialogDescription>
       </DialogHeader>
-      <div className="rounded-lg bg-muted px-3 py-4 text-center">
+      <div className="bg-muted rounded-lg px-3 py-4 text-center">
         <p
           ref={linkRef}
           tabIndex={0}
-          className="text-lg font-medium break-all text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="text-foreground focus-visible:ring-ring/50 text-lg font-medium break-all outline-none focus-visible:ring-3"
         >
           {label}
         </p>
@@ -104,50 +104,50 @@ function CreatedLinkContent(props: {
           className="h-11 w-full sm:w-auto"
           onClick={() => void copy()}
         >
-          {copied ? "Copied" : "Copy link"}
+          {copied ? 'Copied' : 'Copy link'}
         </Button>
       </div>
     </DialogContent>
-  );
+  )
 
   async function copy() {
-    setCopyError(null);
+    setCopyError(null)
     try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
+      await navigator.clipboard.writeText(url)
+      setCopied(true)
     } catch {
-      setCopyError("Could not copy the link.");
+      setCopyError('Could not copy the link.')
     }
   }
 }
 
 function ShortLinkQr(props: { value: string; label: string }) {
-  const [src, setSrc] = useState<string | null>(null);
+  const [src, setSrc] = useState<string | null>(null)
 
   useEffect(() => {
-    let cancelled = false;
+    let cancelled = false
     void QRCode.toDataURL(props.value, {
       margin: 1,
       width: 220,
-      errorCorrectionLevel: "M",
+      errorCorrectionLevel: 'M',
     })
-      .then((next) => {
+      .then(next => {
         if (!cancelled) {
-          setSrc(next);
+          setSrc(next)
         }
       })
       .catch(() => {
         if (!cancelled) {
-          setSrc(null);
+          setSrc(null)
         }
-      });
+      })
     return () => {
-      cancelled = true;
-    };
-  }, [props.value]);
+      cancelled = true
+    }
+  }, [props.value])
 
   if (src === null) {
-    return null;
+    return null
   }
 
   return (
@@ -158,5 +158,5 @@ function ShortLinkQr(props: { value: string; label: string }) {
       height={220}
       className="mx-auto rounded-md bg-white p-2"
     />
-  );
+  )
 }

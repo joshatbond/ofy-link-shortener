@@ -1,29 +1,29 @@
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import type { HeroIntent } from "../../lib/heroSubmission";
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import type { HeroIntent } from '../../lib/heroSubmission'
 
 export function DestinationHero(props: {
-  pending: boolean;
-  error: string | null;
-  onSubmit: (destination: string, intent: HeroIntent) => void;
+  pending: boolean
+  error: string | null
+  onSubmit: (destination: string, intent: HeroIntent) => void
 }) {
-  const [destination, setDestination] = useState("");
+  const [destination, setDestination] = useState('')
 
   return (
     <form
       className="flex w-full flex-col gap-3"
       noValidate
-      onSubmit={(event) => {
-        event.preventDefault();
-        props.onSubmit(destination, "shorten");
+      onSubmit={event => {
+        event.preventDefault()
+        props.onSubmit(destination, 'shorten')
       }}
     >
       <label className="flex flex-col gap-2">
         <span className="sr-only">Destination</span>
         <Input
           value={destination}
-          onChange={(event) => setDestination(event.target.value)}
+          onChange={event => setDestination(event.target.value)}
           inputMode="url"
           autoCapitalize="off"
           autoCorrect="off"
@@ -34,8 +34,13 @@ export function DestinationHero(props: {
           required
         />
       </label>
-      <Button type="submit" size="lg" className="h-11 w-full" disabled={props.pending}>
-        {props.pending ? "Working…" : "Shorten"}
+      <Button
+        type="submit"
+        size="lg"
+        className="h-11 w-full"
+        disabled={props.pending}
+      >
+        {props.pending ? 'Working…' : 'Shorten'}
       </Button>
       <Button
         type="button"
@@ -43,9 +48,9 @@ export function DestinationHero(props: {
         size="lg"
         className="h-11 w-full"
         disabled={props.pending}
-        onClick={() => props.onSubmit(destination, "qr")}
+        onClick={() => props.onSubmit(destination, 'qr')}
       >
-        {props.pending ? "Working…" : "QR code"}
+        {props.pending ? 'Working…' : 'QR code'}
       </Button>
       {props.error !== null ? (
         <p role="alert" className="text-sm text-red-300">
@@ -53,5 +58,5 @@ export function DestinationHero(props: {
         </p>
       ) : null}
     </form>
-  );
+  )
 }

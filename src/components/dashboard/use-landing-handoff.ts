@@ -1,94 +1,94 @@
-import { useEffect, useRef, useState } from "react";
-import { createGeneratedLink } from "../../lib/createGeneratedLink";
-import { randomGeneratedSlug } from "../../lib/generatedSlug";
+import { useEffect, useRef, useState } from 'react'
+import { createGeneratedLink } from '../../lib/createGeneratedLink'
+import { randomGeneratedSlug } from '../../lib/generatedSlug'
 import {
   beginPendingLinkCreate,
   landingHandoffGeneration,
-} from "../../lib/landingHandoff";
-import { mutationErrorMessage } from "../../lib/dashboardLinks";
+} from '../../lib/landingHandoff'
+import { mutationErrorMessage } from '../../lib/dashboardLinks'
 import {
   browserKeyValueStore,
   clearOpenedLink,
   readOpenedLink,
   saveOpenedLink,
   type OpenedLink,
-} from "../../lib/pendingLink";
+} from '../../lib/pendingLink'
 
 /**
  * After sign-in, turn a landing draft into a link and open its dialog.
  * A link already created on `/home` is restored from sessionStorage.
  */
 export function useLandingHandoff(
-  createLink: (args: { slug: string; redirectUrl: string }) => Promise<string>,
+  createLink: (args: { slug: string; redirectUrl: string }) => Promise<string>
 ) {
-  const [opened, setOpened] = useState<OpenedLink | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const createRef = useRef(createLink);
-  createRef.current = createLink;
+  const [opened, setOpened] = useState<OpenedLink | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const createRef = useRef(createLink)
+  createRef.current = createLink
 
   useEffect(() => {
-    const store = browserKeyValueStore();
+    const store = browserKeyValueStore()
     if (store === null) {
-      return;
+      return
     }
 
-    const startedGeneration = landingHandoffGeneration();
-    const existing = readOpenedLink(store);
+    const startedGeneration = landingHandoffGeneration()
+    const existing = readOpenedLink(store)
     if (existing !== null) {
-      setOpened(existing);
+      setOpened(existing)
     }
 
-    const pending = beginPendingLinkCreate(store, async (draft) => {
+    const pending = beginPendingLinkCreate(store, async draft => {
       if (landingHandoffGeneration() !== startedGeneration) {
-        throw new Error("This draft was discarded.");
+        throw new Error('This draft was discarded.')
       }
       const created = await createGeneratedLink({
         destination: draft.destination,
         nextSlug: randomGeneratedSlug,
-        create: (args) => createRef.current(args),
-      });
+        create: args => createRef.current(args),
+      })
       if (landingHandoffGeneration() !== startedGeneration) {
-        throw new Error("This draft was discarded.");
+        throw new Error('This draft was discarded.')
       }
       const next: OpenedLink = {
         linkId: created.linkId,
         slug: created.slug,
         qr: draft.qr,
-      };
-      saveOpenedLink(store, next);
-      return next;
-    });
+      }
+      saveOpenedLink(store, next)
+      return next
+    })
 
     if (pending === null) {
-      return;
+      return
     }
 
-    let cancelled = false;
+    let cancelled = false
     void pending.then(
-      (next) => {
+      next => {
         if (!cancelled && landingHandoffGeneration() === startedGeneration) {
-          setOpened(next);
+          setOpened(next)
         }
       },
       (reason: unknown) => {
         if (!cancelled && landingHandoffGeneration() === startedGeneration) {
-          setError(mutationErrorMessage(reason));
+          setError(mutationErrorMessage(reason))
         }
-      },
-    );
+      }
+    )
 
     return () => {
-      cancelled = true;
-    };
-  }, []);
+      cancelled = true
+    }
+  }, [])
 
   function dismiss() {
-    const store = browserKeyValueStore();
+    const store = browserKeyValueStore()
     if (store !== null) {
-      clearOpenedLink(store);
+      clearOpenedLink(store)
     }
-    setOpened(null);
+    setOpened(null)
   }
 
-  return { opened, error, dismiss };
+  return { opened, error, dismiss }
 }

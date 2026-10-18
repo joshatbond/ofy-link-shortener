@@ -1,21 +1,21 @@
-import { useAuthActions } from "@convex-dev/auth/react";
-import { useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useAuthActions } from '@convex-dev/auth/react'
+import { useNavigate } from '@tanstack/react-router'
+import { useState } from 'react'
 
 export function DevPasswordSignInForm() {
-  const { signIn } = useAuthActions();
-  const navigate = useNavigate();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [pending, setPending] = useState(false);
+  const { signIn } = useAuthActions()
+  const navigate = useNavigate()
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [pending, setPending] = useState(false)
 
   return (
     <form
       className="space-y-3"
-      onSubmit={(event) => {
-        event.preventDefault();
-        void handleSubmit();
+      onSubmit={event => {
+        event.preventDefault()
+        void handleSubmit()
       }}
     >
       <fieldset>
@@ -25,7 +25,7 @@ export function DevPasswordSignInForm() {
             type="email"
             className="rounded bg-neutral-900 px-2 py-1 text-neutral-50"
             value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            onChange={event => setEmail(event.target.value)}
             autoComplete="username"
             required
           />
@@ -38,7 +38,7 @@ export function DevPasswordSignInForm() {
             type="password"
             className="rounded bg-neutral-900 px-2 py-1 text-neutral-50"
             value={password}
-            onChange={(event) => setPassword(event.target.value)}
+            onChange={event => setPassword(event.target.value)}
             autoComplete="current-password"
             minLength={4}
             required
@@ -58,43 +58,43 @@ export function DevPasswordSignInForm() {
         disabled={pending}
         className="rounded bg-neutral-100 px-3 py-2 text-sm font-medium text-neutral-950 disabled:opacity-60"
       >
-        {pending ? "Signing in…" : "Sign in with password"}
+        {pending ? 'Signing in…' : 'Sign in with password'}
       </button>
     </form>
-  );
+  )
 
   async function handleSubmit() {
-    setError(null);
-    setPending(true);
+    setError(null)
+    setPending(true)
 
-    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedEmail = email.trim().toLowerCase()
 
     try {
-      await signIn("password", {
+      await signIn('password', {
         email: normalizedEmail,
         password,
-        flow: "signIn",
-      });
-      await navigate({ to: "/" });
+        flow: 'signIn',
+      })
+      await navigate({ to: '/' })
     } catch (signInError) {
       try {
-        await signIn("password", {
+        await signIn('password', {
           email: normalizedEmail,
           password,
-          flow: "signUp",
-        });
-        await navigate({ to: "/" });
+          flow: 'signUp',
+        })
+        await navigate({ to: '/' })
       } catch (signUpError) {
         setError(
           signUpError instanceof Error
             ? signUpError.message
             : signInError instanceof Error
               ? signInError.message
-              : "Sign in failed.",
-        );
+              : 'Sign in failed.'
+        )
       }
     } finally {
-      setPending(false);
+      setPending(false)
     }
   }
 }

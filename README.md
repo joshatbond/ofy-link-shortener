@@ -26,15 +26,15 @@ Sign-in is Convex Auth with Google. Convex rejects any email that is not `@ofy.o
 
 Set these on the Convex deployment. Set `VITE_CONVEX_URL` on Vercel as well.
 
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `AUTH_GOOGLE_ID` | Yes, for Google sign-in | Google OAuth client id. The Google button stays hidden until this and the secret are set. |
-| `AUTH_GOOGLE_SECRET` | Yes, for Google sign-in | Google OAuth client secret. |
-| `SITE_URL` | Yes | Canonical app origin. Production is `https://sc.ofy.sh`. Missing `SITE_URL` rejects post-login redirects. |
-| `ALLOWED_SITE_URLS` | No | Comma-separated extra origins that may receive the post-login redirect. |
-| `VITE_CONVEX_URL` | Yes, for the SPA and slug redirects | Absolute Convex cloud URL. Inlined at build time, and read at runtime by the slug middleware. |
-| `DEV_PASSWORD_AUTH` | No | Set to `true` to enable the dev password provider. Leave unset in production. |
-| `INVITE_DEV_RELAXED` | No | Set to `true` to enable the dev password provider. Leave unset in production. |
+| Variable             | Required                            | Purpose                                                                                                   |
+| -------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `AUTH_GOOGLE_ID`     | Yes, for Google sign-in             | Google OAuth client id. The Google button stays hidden until this and the secret are set.                 |
+| `AUTH_GOOGLE_SECRET` | Yes, for Google sign-in             | Google OAuth client secret.                                                                               |
+| `SITE_URL`           | Yes                                 | Canonical app origin. Production is `https://sc.ofy.sh`. Missing `SITE_URL` rejects post-login redirects. |
+| `ALLOWED_SITE_URLS`  | No                                  | Comma-separated extra origins that may receive the post-login redirect.                                   |
+| `VITE_CONVEX_URL`    | Yes, for the SPA and slug redirects | Absolute Convex cloud URL. Inlined at build time, and read at runtime by the slug middleware.             |
+| `DEV_PASSWORD_AUTH`  | No                                  | Set to `true` to enable the dev password provider. Leave unset in production.                             |
+| `INVITE_DEV_RELAXED` | No                                  | Set to `true` to enable the dev password provider. Leave unset in production.                             |
 
 The dev password provider is also on when `SITE_URL` is `localhost` or `127.0.0.1`. It is off for any other host unless one of those flags is `true`. Minimum password length is 4 characters.
 

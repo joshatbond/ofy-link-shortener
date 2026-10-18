@@ -1,4 +1,4 @@
-import { env } from "../../_generated/server";
+import { env } from '../../_generated/server'
 
 /**
  * Post-auth paths allowed for this app. Convex Auth `callbacks.redirect`
@@ -6,71 +6,71 @@ import { env } from "../../_generated/server";
  * prefix: `/dashboard` and `/home` fall back to `/`. Query strings are
  * dropped, including a query copied from a foreign origin.
  */
-const ALLOWED_PATH = "/";
+const ALLOWED_PATH = '/'
 
-const FALLBACK_PATH = "/";
+const FALLBACK_PATH = '/'
 
 export function resolvePostAuthRedirect(
-  redirectTo: string | undefined | null,
+  redirectTo: string | undefined | null
 ): string {
-  const siteUrl = env.SITE_URL;
+  const siteUrl = env.SITE_URL
 
-  if (siteUrl === undefined || siteUrl === "") {
+  if (siteUrl === undefined || siteUrl === '') {
     throw new Error(
-      "SITE_URL is not configured on the Convex deployment (set SITE_URL and optionally ALLOWED_SITE_URLS)",
-    );
+      'SITE_URL is not configured on the Convex deployment (set SITE_URL and optionally ALLOWED_SITE_URLS)'
+    )
   }
 
-  const path = resolveAppPath(redirectTo);
-  const allowedOrigins = allowedSiteOrigins(siteUrl);
-  const baseUrl = siteUrl.replace(/\/$/, "");
+  const path = resolveAppPath(redirectTo)
+  const allowedOrigins = allowedSiteOrigins(siteUrl)
+  const baseUrl = siteUrl.replace(/\/$/, '')
 
-  if (redirectTo?.startsWith("http")) {
-    const requestOrigin = new URL(redirectTo).origin;
+  if (redirectTo?.startsWith('http')) {
+    const requestOrigin = new URL(redirectTo).origin
 
     if (allowedOrigins.includes(requestOrigin)) {
-      return `${requestOrigin}${path}`;
+      return `${requestOrigin}${path}`
     }
   }
 
-  return `${baseUrl}${path}`;
+  return `${baseUrl}${path}`
 }
 
 function siteOrigin(siteUrl: string): string {
-  return new URL(siteUrl.includes("://") ? siteUrl : `https://${siteUrl}`)
-    .origin;
+  return new URL(siteUrl.includes('://') ? siteUrl : `https://${siteUrl}`)
+    .origin
 }
 
 /** Origins allowed for post-auth redirects (`SITE_URL` plus optional `ALLOWED_SITE_URLS`). */
 function allowedSiteOrigins(siteUrl: string): Array<string> {
-  const origins = new Set<string>();
+  const origins = new Set<string>()
 
   for (const raw of [siteUrl, env.ALLOWED_SITE_URLS]) {
-    if (raw === undefined || raw === "") {
-      continue;
+    if (raw === undefined || raw === '') {
+      continue
     }
 
-    for (const part of raw.split(",")) {
-      const trimmed = part.trim();
+    for (const part of raw.split(',')) {
+      const trimmed = part.trim()
 
-      if (trimmed !== "") {
-        origins.add(siteOrigin(trimmed));
+      if (trimmed !== '') {
+        origins.add(siteOrigin(trimmed))
       }
     }
   }
 
-  return [...origins];
+  return [...origins]
 }
 
 function resolveAppPath(redirectTo: string | undefined | null): string {
-  const safe = redirectTo ?? FALLBACK_PATH;
-  const path = safe.startsWith("http")
+  const safe = redirectTo ?? FALLBACK_PATH
+  const path = safe.startsWith('http')
     ? new URL(safe).pathname
-    : (safe.split("?")[0] ?? safe);
+    : (safe.split('?')[0] ?? safe)
 
   if (path !== ALLOWED_PATH) {
-    return FALLBACK_PATH;
+    return FALLBACK_PATH
   }
 
-  return ALLOWED_PATH;
+  return ALLOWED_PATH
 }

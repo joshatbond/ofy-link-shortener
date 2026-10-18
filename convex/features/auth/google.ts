@@ -1,5 +1,5 @@
-import { v } from "convex/values";
-import { env, query } from "../../_generated/server";
+import { v } from 'convex/values'
+import { env, query } from '../../_generated/server'
 
 /** Whether Google OAuth credentials are set on this deployment. */
 // Public deployment flag. No user data.
@@ -8,13 +8,13 @@ export const isConfigured = query({
   args: {},
   returns: v.boolean(),
   handler: () => {
-    const clientId = env.AUTH_GOOGLE_ID;
-    const clientSecret = env.AUTH_GOOGLE_SECRET;
+    const clientId = env.AUTH_GOOGLE_ID
+    const clientSecret = env.AUTH_GOOGLE_SECRET
     return (
       clientId !== undefined &&
-      clientId !== "" &&
+      clientId !== '' &&
       clientSecret !== undefined &&
-      clientSecret !== ""
-    );
+      clientSecret !== ''
+    )
   },
-});
+})
