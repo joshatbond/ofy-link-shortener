@@ -1,40 +1,5 @@
-import { Navigate, createFileRoute } from "@tanstack/react-router";
-import { SignedInDashboard } from "../components/dashboard/signed-in-dashboard";
-import { PageFrame } from "../components/page-frame";
-import { convex } from "../lib/convex";
-import { useSessionDestination } from "../lib/useSessionDestination";
+import { createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute("/")({
-  component: DashboardPage,
-});
-
-function DashboardPage() {
-  if (!convex) {
-    return <Navigate to="/home" replace />;
-  }
-
-  return <DashboardSession />;
-}
-
-function DashboardSession() {
-  const route = useSessionDestination();
-
-  if (route === "pending") {
-    return (
-      <PageFrame>
-        <p className="text-sm text-neutral-400">Checking session…</p>
-      </PageFrame>
-    );
-  }
-
-  if (route === "/home") {
-    return <Navigate to="/home" replace />;
-  }
-
-  return (
-    <PageFrame>
-      <SignedInDashboard />
-    </PageFrame>
-  );
-}
-
+export const Route = createFileRoute('/')({
+  component() {},
+})
