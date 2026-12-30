@@ -6,9 +6,9 @@ import { GoogleSignInButton } from './google-sign-in-button'
 export function SignInPanel() {
   const devPassword = useQuery(api.features.auth.devPassword.isEnabled, {})
   const google = useQuery(api.features.auth.google.isConfigured, {})
+  const resolved = devPassword !== undefined && google !== undefined
   const showDevPassword = devPassword === true
   const showGoogle = google === true
-  const resolved = devPassword !== undefined && google !== undefined
 
   return (
     <div className="mx-auto flex max-w-sm flex-col gap-6">

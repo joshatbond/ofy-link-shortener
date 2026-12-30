@@ -3,12 +3,12 @@ import { useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 
 export function DevPasswordSignInForm() {
-  const { signIn } = useAuthActions()
-  const navigate = useNavigate()
   const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const navigate = useNavigate()
+  const [password, setPassword] = useState('')
   const [pending, setPending] = useState(false)
+  const { signIn } = useAuthActions()
 
   return (
     <form
@@ -21,6 +21,7 @@ export function DevPasswordSignInForm() {
       <fieldset>
         <label className="flex flex-col gap-1 text-sm">
           <span>Email</span>
+
           <input
             type="email"
             className="rounded bg-neutral-900 px-2 py-1 text-neutral-50"
@@ -31,9 +32,11 @@ export function DevPasswordSignInForm() {
           />
         </label>
       </fieldset>
+
       <fieldset>
         <label className="flex flex-col gap-1 text-sm">
           <span>Password</span>
+
           <input
             type="password"
             className="rounded bg-neutral-900 px-2 py-1 text-neutral-50"
@@ -45,6 +48,7 @@ export function DevPasswordSignInForm() {
           />
         </label>
       </fieldset>
+
       <p className="text-sm text-neutral-400">
         Local dev only — creates a test account if one does not exist yet.
       </p>

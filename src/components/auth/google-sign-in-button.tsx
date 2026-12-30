@@ -8,8 +8,8 @@ export function GoogleSignInButton(props: {
   className?: string
 }) {
   const configured = useQuery(api.features.auth.google.isConfigured, {})
-  const { signIn } = useAuthActions()
   const [pending, setPending] = useState(false)
+  const { signIn } = useAuthActions()
 
   if (configured !== true) {
     return null

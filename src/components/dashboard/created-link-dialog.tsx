@@ -44,11 +44,12 @@ function CreatedLinkContent(props: {
   onViewDetails: () => void
   onCloseAutoFocus: (event: Event) => void
 }) {
-  const label = shortLinkLabel(props.opened.slug)
-  const url = shortLinkUrl(props.opened.slug)
   const linkRef = useRef<HTMLParagraphElement>(null)
+
   const [copied, setCopied] = useState(false)
   const [copyError, setCopyError] = useState<string | null>(null)
+  const label = shortLinkLabel(props.opened.slug)
+  const url = shortLinkUrl(props.opened.slug)
 
   useEffect(() => {
     if (!copied) {
@@ -69,10 +70,12 @@ function CreatedLinkContent(props: {
     >
       <DialogHeader className="pr-8">
         <DialogTitle className="text-xl">Here&apos;s your link!</DialogTitle>
+
         <DialogDescription>
           Share it across social media, newsletters, and more
         </DialogDescription>
       </DialogHeader>
+
       <div className="bg-muted rounded-lg px-3 py-4 text-center">
         <p
           ref={linkRef}
@@ -98,6 +101,7 @@ function CreatedLinkContent(props: {
         >
           View link details
         </Button>
+
         <Button
           type="button"
           size="lg"

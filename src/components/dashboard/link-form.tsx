@@ -24,9 +24,9 @@ export function LinkForm(props: {
 }) {
   const [draft, setDraft] = useState(props.initial)
   const [error, setError] = useState<string | null>(null)
+  const framed = props.appearance !== 'plain'
   const [pending, setPending] = useState(false)
   const slugMessage = slugFieldMessage(draft.slug)
-  const framed = props.appearance !== 'plain'
 
   return (
     <form
@@ -44,6 +44,7 @@ export function LinkForm(props: {
       {framed ? <h3 className="text-lg">{props.heading}</h3> : null}
       <label className="flex flex-col gap-1 text-sm">
         <span>Slug</span>
+
         <input
           className={inputClass}
           value={draft.slug}
@@ -53,6 +54,7 @@ export function LinkForm(props: {
           spellCheck={false}
           required
         />
+
         <span className="text-neutral-500">
           Letters, digits, and hyphens. Spaces become hyphens. Case is kept.
         </span>
@@ -66,8 +68,10 @@ export function LinkForm(props: {
           </span>
         ) : null}
       </label>
+
       <label className="flex flex-col gap-1 text-sm">
         <span>Destination</span>
+
         <input
           className={inputClass}
           value={draft.redirectUrl}
@@ -80,22 +84,27 @@ export function LinkForm(props: {
           required
         />
       </label>
+
       <label className="flex flex-col gap-1 text-sm">
         <span>Description (optional)</span>
+
         <input
           className={inputClass}
           value={draft.description}
           onChange={event => setField('description', event.target.value)}
         />
       </label>
+
       <label className="flex flex-col gap-1 text-sm">
         <span>Expiry (optional)</span>
+
         <input
           className={`${inputClass} scheme-dark`}
           type="datetime-local"
           value={draft.expiresAt}
           onChange={event => setField('expiresAt', event.target.value)}
         />
+
         <span className="text-neutral-500">{props.expiryHint}</span>
       </label>
       {error !== null ? (
@@ -107,6 +116,7 @@ export function LinkForm(props: {
         <button type="submit" className={primaryButtonClass} disabled={pending}>
           {pending ? props.pendingLabel : props.submitLabel}
         </button>
+
         <button
           type="button"
           className={quietButtonClass}
@@ -118,19 +128,6 @@ export function LinkForm(props: {
       </div>
     </form>
   )
-
-  function setField<Key extends keyof LinkDraft>(
-    key: Key,
-    value: LinkDraft[Key]
-  ) {
-    setDraft(current => ({ ...current, [key]: value }))
-    setError(null)
-  }
-
-  function updatePending(value: boolean) {
-    setPending(value)
-    props.onPendingChange?.(value)
-  }
 
   async function handleSubmit() {
     setError(null)
@@ -148,5 +145,18 @@ export function LinkForm(props: {
     } finally {
       updatePending(false)
     }
+  }
+
+  function setField<Key extends keyof LinkDraft>(
+    key: Key,
+    value: LinkDraft[Key]
+  ) {
+    setDraft(current => ({ ...current, [key]: value }))
+    setError(null)
+  }
+
+  function updatePending(value: boolean) {
+    setPending(value)
+    props.onPendingChange?.(value)
   }
 }

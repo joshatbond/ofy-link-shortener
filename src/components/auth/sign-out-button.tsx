@@ -5,9 +5,9 @@ import { abandonLandingHandoff } from '../../lib/landingHandoff'
 import { browserKeyValueStore } from '../../lib/pendingLink'
 
 export function SignOutButton(props: { className?: string }) {
-  const { signOut } = useAuthActions()
   const navigate = useNavigate()
   const [pending, setPending] = useState(false)
+  const { signOut } = useAuthActions()
 
   return (
     <button

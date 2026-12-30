@@ -61,6 +61,7 @@ function DialogContent({
   return (
     <DialogPortal>
       <DialogOverlay />
+
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
@@ -78,6 +79,7 @@ function DialogContent({
               size="icon-sm"
             >
               <XIcon />
+
               <span className="sr-only">Close</span>
             </Button>
           </DialogPrimitive.Close>

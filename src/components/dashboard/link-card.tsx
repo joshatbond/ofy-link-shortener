@@ -11,6 +11,7 @@ export function SharedLinkCard(props: { link: DashboardLink; now: number }) {
   return (
     <article className="flex h-full flex-col gap-3 rounded-md border border-neutral-700 bg-gradient-to-b from-neutral-900 to-neutral-950 p-4">
       <LinkSummary link={props.link} now={props.now} />
+
       <p className="text-sm text-neutral-500">View only</p>
     </article>
   )
@@ -26,13 +27,13 @@ export function OwnerLinkCard(props: {
   highlighted?: boolean
   cardRef?: Ref<HTMLElement>
 }) {
-  const disableLink = useMutation(api.features.links.disable)
-  const updateLink = useMutation(api.features.links.update)
-  const removeLink = useMutation(api.features.links.deleteLink)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
-  const [pending, setPending] = useState<'disable' | 'delete' | null>(null)
+  const disableLink = useMutation(api.features.links.disable)
   const [error, setError] = useState<string | null>(null)
+  const [pending, setPending] = useState<'disable' | 'delete' | null>(null)
   const busy = pending !== null
+  const removeLink = useMutation(api.features.links.deleteLink)
+  const updateLink = useMutation(api.features.links.update)
 
   return (
     <article
@@ -53,6 +54,7 @@ export function OwnerLinkCard(props: {
       {confirmingDelete ? (
         <div className="mt-auto flex flex-col gap-2">
           <p className="text-sm text-neutral-300">Delete this link?</p>
+
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
@@ -62,6 +64,7 @@ export function OwnerLinkCard(props: {
             >
               {pending === 'delete' ? 'Deleting…' : 'Delete'}
             </button>
+
             <button
               type="button"
               className={quietButtonClass}
@@ -83,6 +86,7 @@ export function OwnerLinkCard(props: {
           >
             Edit
           </button>
+
           <button
             type="button"
             className={quietButtonClass}
@@ -97,6 +101,7 @@ export function OwnerLinkCard(props: {
                 ? 'Enable'
                 : 'Disable'}
           </button>
+
           <button
             type="button"
             className={dangerButtonClass}
@@ -108,6 +113,7 @@ export function OwnerLinkCard(props: {
           >
             Delete
           </button>
+
           <button
             type="button"
             className={quietButtonClass}
@@ -121,6 +127,19 @@ export function OwnerLinkCard(props: {
       )}
     </article>
   )
+
+  async function handleDelete() {
+    setError(null)
+    setPending('delete')
+
+    try {
+      await removeLink({ linkId: props.link._id })
+      props.onDeleted()
+    } catch (deleteError) {
+      setError(mutationErrorMessage(deleteError))
+      setPending(null)
+    }
+  }
 
   async function handleDisable() {
     setError(null)
@@ -138,19 +157,6 @@ export function OwnerLinkCard(props: {
       setPending(null)
     }
   }
-
-  async function handleDelete() {
-    setError(null)
-    setPending('delete')
-
-    try {
-      await removeLink({ linkId: props.link._id })
-      props.onDeleted()
-    } catch (deleteError) {
-      setError(mutationErrorMessage(deleteError))
-      setPending(null)
-    }
-  }
 }
 export type DashboardLink = {
   _id: Id<'links'>
@@ -162,20 +168,21 @@ export type DashboardLink = {
 }
 function LinkSummary(props: { link: DashboardLink; now: number }) {
   const activity = linkActivity(props.link, props.now)
+  const expiry =
+    props.link.expiresAt === undefined
+      ? null
+      : new Date(props.link.expiresAt).toLocaleString()
   const word =
     activity === 'disabled'
       ? 'Disabled'
       : activity === 'expired'
         ? 'Expired'
         : 'Active'
-  const expiry =
-    props.link.expiresAt === undefined
-      ? null
-      : new Date(props.link.expiresAt).toLocaleString()
 
   return (
     <div className="space-y-2">
       <h3 className="text-xl font-semibold break-all">{props.link.slug}</h3>
+
       <p className="font-mono text-sm break-all text-neutral-500">
         /{props.link.slug}
       </p>
@@ -191,6 +198,7 @@ function LinkSummary(props: { link: DashboardLink; now: number }) {
       >
         {props.link.redirectUrl}
       </a>
+
       <p className="text-sm text-neutral-400">
         {word}
         {expiry !== null ? ` · Expires ${expiry}` : ''}

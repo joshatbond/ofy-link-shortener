@@ -15,23 +15,25 @@ export function ShareManager(props: {
   slug: string
   onClose: () => void
 }) {
-  const view = useQuery(api.features.links.get, { linkId: props.linkId })
+  const [email, setEmail] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [pending, setPending] = useState<'add' | string | null>(null)
   const shareLink = useMutation(api.features.links.share)
   const unshareLink = useMutation(api.features.links.unshare)
-  const [email, setEmail] = useState('')
-  const [pending, setPending] = useState<'add' | string | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const view = useQuery(api.features.links.get, { linkId: props.linkId })
 
   return (
     <section className="space-y-3 rounded-md border border-neutral-700 bg-neutral-950 p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <h3 className="text-lg">Shares for {props.slug}</h3>
+
           <p className="text-sm text-neutral-400">
             Sharing is view only, with someone who already has an @ofy.org
             account.
           </p>
         </div>
+
         <button
           type="button"
           className={quietButtonClass}
@@ -56,6 +58,7 @@ export function ShareManager(props: {
           >
             <label className="flex flex-1 flex-col gap-1 text-sm">
               <span>Email</span>
+
               <input
                 type="email"
                 className={inputClass}
@@ -69,6 +72,7 @@ export function ShareManager(props: {
                 required
               />
             </label>
+
             <button
               type="submit"
               className={primaryButtonClass}
@@ -87,6 +91,7 @@ export function ShareManager(props: {
                   className="flex flex-wrap items-center justify-between gap-2 text-sm"
                 >
                   <span className="break-all">{share.email}</span>
+
                   <button
                     type="button"
                     className={quietButtonClass}

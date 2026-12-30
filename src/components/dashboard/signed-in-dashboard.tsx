@@ -40,31 +40,31 @@ export function SignedInDashboard() {
   )
 }
 function DashboardContent() {
-  const profile = useQuery(api.features.users.viewerProfile, {})
-  const mine = useQuery(api.features.links.listMine, {})
-  const shared = useQuery(api.features.links.listSharedWithMe, {})
-  const createLink = useMutation(api.features.links.create)
-  const updateLink = useMutation(api.features.links.update)
-  const [query, setQuery] = useState('')
-  const [panel, setPanel] = useState<Panel | null>(null)
-  const [createPending, setCreatePending] = useState(false)
-  const [highlightId, setHighlightId] = useState<string | null>(null)
   const detailsRef = useRef<HTMLElement | null>(null)
   const focusDetails = useRef(false)
-  const created = useLandingHandoff(args => createLink(args))
-  const now = Date.now()
 
-  const myLinks =
-    mine === undefined ? undefined : filterListedLinks(mine, query)
-  const sharedLinks =
-    shared === undefined ? undefined : filterListedLinks(shared, query)
+  const createLink = useMutation(api.features.links.create)
+  const created = useLandingHandoff(args => createLink(args))
+  const [createPending, setCreatePending] = useState(false)
+  const [highlightId, setHighlightId] = useState<string | null>(null)
+  const mine = useQuery(api.features.links.listMine, {})
+  const now = Date.now()
+  const [panel, setPanel] = useState<Panel | null>(null)
   const editing =
     panel?.kind === 'edit' ? findLink(mine, panel.linkId) : undefined
+  const profile = useQuery(api.features.users.viewerProfile, {})
+  const email = profile?.email?.trim() || undefined
+  const name = profile?.name?.trim() || undefined
+  const label = name ?? email ?? 'Signed in.'
+  const [query, setQuery] = useState('')
+  const myLinks =
+    mine === undefined ? undefined : filterListedLinks(mine, query)
+  const shared = useQuery(api.features.links.listSharedWithMe, {})
+  const sharedLinks =
+    shared === undefined ? undefined : filterListedLinks(shared, query)
   const sharing =
     panel?.kind === 'shares' ? findLink(mine, panel.linkId) : undefined
-  const name = profile?.name?.trim() || undefined
-  const email = profile?.email?.trim() || undefined
-  const label = name ?? email ?? 'Signed in.'
+  const updateLink = useMutation(api.features.links.update)
 
   useEffect(() => {
     if (!focusDetails.current || highlightId === null) {
@@ -84,16 +84,19 @@ function DashboardContent() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1">
           <h1 className="text-3xl">Dashboard</h1>
+
           <p className="text-neutral-400">{label}</p>
           {name !== undefined && email !== undefined ? (
             <p className="text-sm text-neutral-500">{email}</p>
           ) : null}
         </div>
+
         <SignOutButton />
       </div>
 
       <label className="flex max-w-sm flex-col gap-1 text-sm">
         <span>Search</span>
+
         <input
           className={inputClass}
           value={query}
@@ -130,6 +133,7 @@ function DashboardContent() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl">My links</h2>
+
           <Dialog
             open={panel?.kind === 'create'}
             onOpenChange={open => {
@@ -148,16 +152,19 @@ function DashboardContent() {
                 New link
               </button>
             </DialogTrigger>
+
             <DialogContent className="max-h-[calc(100%-2rem)] overflow-y-auto border border-neutral-700 bg-neutral-950 text-base text-neutral-50 ring-0 sm:max-w-lg">
               <DialogHeader className="pr-8">
                 <DialogTitle className="text-lg font-normal text-neutral-50">
                   New link
                 </DialogTitle>
+
                 <DialogDescription className="sr-only">
                   Create a short link with a slug, destination, and optional
                   description or expiry.
                 </DialogDescription>
               </DialogHeader>
+
               <LinkForm
                 appearance="plain"
                 heading="New link"
@@ -256,6 +263,7 @@ function DashboardContent() {
 
       <section className="space-y-4">
         <h2 className="text-xl">Shared with me</h2>
+
         <LinkGrid
           links={sharedLinks}
           empty={
@@ -298,6 +306,7 @@ function MissingLink(props: { onClose: () => void }) {
       <p className="text-sm text-neutral-400">
         This link is no longer available.
       </p>
+
       <button
         type="button"
         className="rounded border border-neutral-600 px-3 py-2 text-sm"
@@ -339,6 +348,7 @@ class DashboardBoundary extends Component<
           <p role="alert" className="text-sm text-red-300">
             Could not load the dashboard.
           </p>
+
           <SignOutButton />
         </div>
       )

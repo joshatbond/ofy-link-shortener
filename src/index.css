@@ -2,6 +2,7 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 @import '@fontsource-variable/montserrat';
+@import '@fontsource/cookie';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -12,6 +13,7 @@
   --font-heading:
     'Gilroy', 'Montserrat Variable', 'Montserrat', ui-sans-serif, system-ui,
     sans-serif;
+  --font-brand: 'Cookie', cursive;
   /* Options For Youth parent brand. Hex values from the style guide. */
   --color-ofy-blue: #0096aa;
   --color-ofy-orange: #f47c20;
@@ -149,5 +151,84 @@
   h5,
   h6 {
     @apply font-heading font-bold;
+  }
+}
+
+/* Hash selection. These :has(:target) rules stay here so the markup does not
+   repeat a selector Tailwind cannot shorten. */
+.shortcut-tabs {
+  --shortcut-tab-duration: 0.25s;
+  --shortcut-tab-size: 3.4rem;
+  --shortcut-tab-gap: 0.75rem;
+  --shortcut-notch-gap: 0.7rem;
+}
+
+.shortcut-tabs__item {
+  transition:
+    transform var(--shortcut-tab-duration),
+    color var(--shortcut-tab-duration);
+}
+
+.shortcut-tabs__item::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: var(--shortcut-tab-size);
+  height: var(--shortcut-tab-size);
+  border-radius: 999px;
+  background: var(--color-ofy-blue);
+  scale: 0;
+  transition:
+    scale var(--shortcut-tab-duration),
+    background-color var(--shortcut-tab-duration);
+}
+
+.shortcut-tabs:not(:has(#short-link-panel:target, #qr-code-panel:target))
+  #short-link,
+.shortcut-tabs:has(#short-link-panel:target) #short-link,
+.shortcut-tabs:has(#qr-code-panel:target) #qr-code {
+  color: #fff;
+  transform: translate3d(0, 0.4rem, 0);
+}
+
+.shortcut-tabs:not(:has(#short-link-panel:target, #qr-code-panel:target))
+  #short-link::before,
+.shortcut-tabs:has(#short-link-panel:target) #short-link::before,
+.shortcut-tabs:has(#qr-code-panel:target) #qr-code::before {
+  scale: 1;
+}
+
+.shortcut-tabs__notch {
+  top: 0;
+  bottom: -2px;
+  left: calc(
+    50% - var(--shortcut-tab-size) - var(--shortcut-tab-gap) / 2 -
+      var(--shortcut-notch-gap)
+  );
+  width: calc(var(--shortcut-tab-size) + 2 * var(--shortcut-notch-gap));
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--shortcut-tab-duration);
+}
+
+.shortcut-tabs:has(#qr-code-panel:target) .shortcut-tabs__notch {
+  transform: translate3d(
+    calc(var(--shortcut-tab-size) + var(--shortcut-tab-gap)),
+    0,
+    0
+  );
+}
+
+.shortcut-tabs:not(:has(#short-link-panel:target, #qr-code-panel:target))
+  #short-link-panel,
+.shortcut-tabs:has(#short-link-panel:target) #short-link-panel,
+.shortcut-tabs:has(#qr-code-panel:target) #qr-code-panel {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shortcut-tabs__item,
+  .shortcut-tabs__item::before,
+  .shortcut-tabs__notch {
+    transition: none;
   }
 }
